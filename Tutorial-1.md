@@ -16,7 +16,7 @@ Make sure to consult the [ROS2 tutorials](https://docs.ros.org/en/foxy/Tutorials
 
 ### Create a ROS2 Package
 
-First we need to create a new package for our program:
+First we need to create a new package for our nodes:
 
 ```bash
 cd src
@@ -106,9 +106,6 @@ Let's break this down:
     are all subclasses of the `Node` class. Make sure you understand Python's object-oriented
     style.
     * We make sure to setup `SendPointLocation` as a `Node` with `super().__init__('send_point_location')`
-        * If you haven't used Python before, `super` is a weird function that accesses parent 
-            (i.e. `Node`) attributes, so when we do `super().__init__(...)` we are essentially doing
-            `Node.__init__(self, 'send_point_location')`
 * Our `main` function does nothing for now
 * The magic code below `main` just tells Python to run `main` when executing `point_location_sender`
 
@@ -138,13 +135,12 @@ def timer_callback(self):
 * `my_header` is a header with some information about time and our coordinate frame
 * `my_point` is the point (1.0, 2.0, 3.0)
 * `my_point_stamped` is the message that bundles both `my_header` and `my_point`
-    * If we printed this with `print(my_point_stamped)` we would see:
+    * If we printed this with `print(my_point_stamped)` we would see something like:
         ```
         header:
-            seq: 0
             stamp:
-                secs: 1724321
-                nsecs: 21721
+                sec: 1724321
+                nanosec: 21721
             frame_id: odom
         point:
             x: 1.0
@@ -290,12 +286,12 @@ entry_points={
 ```
 
 These new entries consist of four parts that tell ROS2 how to run our nodes:
-`command_name = package_name.file_name:function_to_run`.
+`launch_name = package_name.file_name:function_to_run`.
 
 #### Running
 
 Now we can run our package's nodes. Go back to `pe-tutorials` and run `colcon build` to build all our
-workspace's packages. If you want to build specific packages, use `colcon build --packages_select tutorial_1`.
+workspace's packages. If you want to build specific packages, use `colcon build --packages-select tutorial_1`.
 Then, do `source ./setup.bash` so we can access our new node from `ros2` commands.
 
 Run our publisher node with:
