@@ -219,7 +219,7 @@ Next to the `point_location_sender.py` file, make a new `point_location_receiver
 ```python
 #!/usr/bin/env python3
 import rclpy
-from rclpy import Node
+from rclpy.node import Node
 
 from geometry_msgs.msg import PointStamped
 
