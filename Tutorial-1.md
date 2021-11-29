@@ -125,7 +125,7 @@ make a `timer_callback` function:
 ```python
 def timer_callback(self):
     my_header = Header(stamp = self.get_clock().now().to_msg(), frame_id = "odom")
-    my_point = Point(1.0, 2.0, 3.0)
+    my_point = Point(x=1.0, y=2.0, z=3.0)
     my_point_stamped = PointStamped(header = my_header, point = my_point)
 
     self.publisher_.publish(my_point_stamped)
@@ -194,7 +194,7 @@ class SendPointLocation(Node):
 
     def timer_callback(self):
         my_header = Header(stamp = self.get_clock().now().to_msg(), frame_id = "odom")
-        my_point = Point(1.0, 2.0, 3.0)
+        my_point = Point(x=1.0, y=2.0, z=3.0)
         my_point_stamped = PointStamped(header = my_header, point = my_point)
 
         self.publisher_.publish(my_point_stamped)
