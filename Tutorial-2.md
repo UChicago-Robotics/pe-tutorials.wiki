@@ -4,7 +4,7 @@ See CMSC [CMSC 20600 page for background](https://classes.cs.uchicago.edu/archiv
 
 ## Launching
 
-To run the simulation, open two terminal tabs. First, pull from the `pe-tutorials` repo. Remember to source the `pe-tutorials` setup file with `source ./setup.bash`.
+First, pull from the `pe-tutorials` repo. To run the simulation, open two terminal tabs. Remember to source the `pe-tutorials` setup file with `source ./setup.bash`.
 
 In one type: 
 
