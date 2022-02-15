@@ -325,7 +325,7 @@ Navigate to the `wallstopper` directory in `pe-tutorials/src/`.
 In this exercise, you will move a turtlebot towards a brick wall and stop it just before it collides.
 You must use the laser scan data from the robot's LiDAR to guide the robot's movements.
 
-You should look at these *topics* (remember to use `ros2 interface ...`):
+You should look at these *topics* by using `ros2 topic type [TOPIC]` to show their message types and then look at the message types with `ros2 interface show [MSG]` as above:
 
 * `/cmd_vel`: When you publish to this, you set the robot's velocity. `linear.x` is the forward velocity.
     `angular.z` is the angular velocity.
